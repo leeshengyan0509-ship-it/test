@@ -1,9 +1,10 @@
 # 🚀 AI Cover Letter Generator — 完整赚钱套件
 
 这是一个**可以直接上线收美元**的 AI 求职信生成器。
-用户付 **$3.99** 解锁,你赚的就是 $3.99 减去 OpenAI 成本(约 $0.01)。
+用户付 **$3.99** 解锁,你赚的几乎是纯利(Gemini API 免费,Stripe 仅扣 ~$0.42 手续费)。
 
 > 🇲🇾 马来西亚作者友好:Stripe 支持马来西亚收款,可直接收 USD 提现到本地银行。
+> 💸 **零启动成本**:Gemini AI 免费,Vercel 部署免费,Stripe 注册免费。
 
 ---
 
@@ -16,7 +17,7 @@ test/
 │   ├── generate/page.tsx     # 求职信生成页
 │   ├── success/page.tsx      # 付款成功页
 │   ├── api/
-│   │   ├── generate/route.ts # 调用 OpenAI 生成
+│   │   ├── generate/route.ts # 调用 Gemini 生成
 │   │   ├── checkout/route.ts # 创建 Stripe 付款链接
 │   │   └── webhook/route.ts  # 接收 Stripe 付款通知
 │   ├── layout.tsx
@@ -31,13 +32,13 @@ test/
 ## 🎯 上线流程总览(预计 2-3 小时)
 
 ```
-  注册账号 (30分钟)        上线网站 (15分钟)         开始赚钱
+  注册账号 (15分钟)        上线网站 (15分钟)         开始赚钱
   ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
-  │ ① OpenAI     │ ──────> │ ④ 推到       │ ──────> │ ⑦ 推广引流   │
-  │ ② Stripe     │         │   GitHub     │         │   赚 $3.99/单│
-  │ ③ Vercel     │         │ ⑤ Vercel部署 │         │              │
-  └──────────────┘         │ ⑥ 配置域名   │         └──────────────┘
-                           └──────────────┘
+  │ ① Gemini     │ ──────> │ ④ 推到       │ ──────> │ ⑦ 推广引流   │
+  │   (免费)     │         │   GitHub     │         │   赚 $3.99/单│
+  │ ② Stripe     │         │ ⑤ Vercel部署 │         │              │
+  │ ③ Vercel     │         │ ⑥ 配置域名   │         └──────────────┘
+  └──────────────┘         └──────────────┘
 ```
 
 ---
@@ -73,13 +74,14 @@ npm run dev
 
 ## 🔑 第二步:注册并获取 API 密钥
 
-### 2.1 OpenAI(必需,负责生成内容)
-1. 访问 https://platform.openai.com/signup 注册账号
-2. 充值 **$5**(去 Billing → Add payment method)
-3. 创建 API Key:https://platform.openai.com/api-keys
-4. 复制 `sk-xxxxx` 粘贴到 `.env.local` 的 `OPENAI_API_KEY=`
+### 2.1 Google Gemini(必需,负责生成内容,**完全免费**)
+1. 用 Gmail 访问: https://aistudio.google.com/app/apikey
+2. 同意条款,点 **"Create API key"**
+3. 选 **"Create API key in new project"**
+4. 复制 `AIzaSy_xxxxx` 粘贴到 `.env.local` 的 `GEMINI_API_KEY=`
 
-> 💡 GPT-4o-mini 每生成一封信成本约 **$0.005-0.01**,卖 $3.99 净赚 $3.98。
+> 💡 免费额度: **每分钟 15 次, 每天 1500 次**,够你卖几百单/天。
+> 💡 不需要信用卡,不需要充值,马来西亚 Gmail 直接可用。
 
 ### 2.2 Stripe(必需,负责收钱)
 1. 访问 https://dashboard.stripe.com/register
@@ -118,7 +120,7 @@ npm run dev
 2. 点 **Add New → Project**
 3. 选你的 `test` repo → Import
 4. 进入 **Environment Variables**,把 `.env.local` 里的所有变量逐个粘贴:
-   - `OPENAI_API_KEY`
+   - `GEMINI_API_KEY`
    - `STRIPE_SECRET_KEY`
    - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
    - `NEXT_PUBLIC_SITE_URL`(暂填 `https://你的项目名.vercel.app`)
@@ -191,7 +193,10 @@ A: 可以。Stripe 2024 年起支持马来西亚商户,可直接 settle 到本�
 A: 行,可以替换成 Lemon Squeezy(对个人开发者友好)或 Paddle。代码主要改 `app/api/checkout/route.ts`。
 
 **Q: OpenAI 用量怎么控制?**
-A: OpenAI dashboard 里设 monthly limit($20-50),防止刷爆。
+A: 我们用的是 Gemini(免费)。如果未来想升级到 OpenAI,在 dashboard 设 monthly limit。
+
+**Q: Gemini 免费额度够用吗?**
+A: 每天 1500 次生成,假设每个用户平均生成 3 次,够 500 个用户/天。等真的爆单再升级到 Gemini Pro 付费版($0.075 / 1M tokens,依然便宜得离谱)。
 
 **Q: 怕被恶意调用 API 怎么办?**
 A: 加 rate limit(用 Upstash Redis,免费),或要求用户先付款才能 generate。
@@ -204,7 +209,7 @@ A: 起步阶段不需要。Stripe 个人账号能跑;等月入 $1000+ 再考虑�
 ## 📞 我帮你做了什么
 
 ✅ 落地页(SEO 优化 + 转化按钮)
-✅ AI 求职信生成器(GPT-4o-mini,成本极低)
+✅ AI 求职信生成器(Google Gemini 1.5 Flash, **完全免费**)
 ✅ Stripe 付款集成(测试 + 生产)
 ✅ 付款成功页
 ✅ Webhook 处理付款通知
